@@ -134,6 +134,11 @@ img{max-width:100%}
   // cover = the image on the project card; gallery[0] = the big image on the project page.
   const raw = [
     {
+      title: 'Political Science Society — Filing of Candidacy', key: 'campaign', cat: 'Campaign & Event', client: 'Political Science Society',
+      cover: 'pss--filing-of-candidacy', coverPos: '12% 50%', gallery: ['pss--filing-of-candidacy'],
+      summary: 'Poster for the Filing of Candidacy for the 2026 Special Elections, open to freshmen from August 17 to 23.',
+    },
+    {
       title: 'KASAMA', key: 'campaign', cat: 'Campaign & Event', client: 'KASAMA',
       cover: 'kasama--76', gallery: ['kasama--76', 'kasama--67', 'kasama--68'],
       summary: 'Posters for KASAMA: Panagtipok, the Indigenous Student Assembly (October 25, 2025), and a Poster Making & Group Self-Care Vlog Contest with the Iligan City Health Office.',
@@ -358,7 +363,7 @@ img{max-width:100%}
         <a href="#/work" class="link-btn" style="font-size:15px">View all work <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px 20px">
-        ${['bunky', 'basbas', 'swift-running', 'orobody-ferraglow', 'omii', 'kasama', 'fashion-magazine', 'cass-ec-solidarity-walk', 'cass-merch-arachnids'].map(s => projects.find(p => p.slug === s)).filter(Boolean).map(card).join('')}
+        ${['political-science-society-filing-of-candidacy', 'bunky', 'basbas', 'swift-running', 'orobody-ferraglow', 'omii', 'kasama', 'fashion-magazine', 'cass-ec-solidarity-walk', 'cass-merch-arachnids'].map(s => projects.find(p => p.slug === s)).filter(Boolean).map(card).join('')}
       </div>
     </div>
   </section>
