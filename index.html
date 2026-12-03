@@ -139,6 +139,12 @@ img{max-width:100%}
       summary: 'Poster for the Filing of Candidacy for the 2026 Special Elections, open to freshmen from August 17 to 23.',
     },
     {
+      title: 'EDGE-RL — Thesis Defense Deck', key: 'presentation', cat: 'Presentation Design', client: 'Tristan Jadman',
+      cover: 'deck--edge-rl-title', gallery: ['deck--edge-rl-title'],
+      figma: 'https://www.figma.com/deck/2iOgfWA1OtBHSB8ea8leBS',
+      summary: 'A thesis defense deck for Tristan Jadman\'s EDGE-RL study in Computer Engineering, designed with slide transitions. Click through the live deck below to see them, or open it in Figma.',
+    },
+    {
       title: 'KASAMA', key: 'campaign', cat: 'Campaign & Event', client: 'KASAMA',
       cover: 'kasama--76', gallery: ['kasama--76', 'kasama--67', 'kasama--68'],
       summary: 'Posters for KASAMA: Panagtipok, the Indigenous Student Assembly (October 25, 2025), and a Poster Making & Group Self-Care Vlog Contest with the Iligan City Health Office.',
@@ -230,7 +236,7 @@ img{max-width:100%}
   const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const projects = raw.map((r, i) => Object.assign({}, r, {
     id: String(i + 1).padStart(2, '0'), slug: slugify(r.title),
-    img: W(r.cover), thumb: 'assets/thumbs/' + r.cover + '.jpg', coverPos: r.coverPos || '50% 50%', gallery: r.gallery.map(W)
+    img: W(r.cover), figma: r.figma, thumb: 'assets/thumbs/' + r.cover + '.jpg', coverPos: r.coverPos || '50% 50%', gallery: r.gallery.map(W)
   }));
 
   const svc = [
@@ -244,7 +250,7 @@ img{max-width:100%}
   const services = svc.map((s, i) => ({ no: String(i + 1).padStart(2, '0'), title: s[0], desc: s[1], items: s[2], chipBg: chipBgs[i] }));
   const serviceTags = ['Branding', 'Campaigns', 'Editorial', 'Merchandise', 'Email design'];
   const clients = ['CASS EC', 'MIPSA', 'KASAMA', 'LIFF', 'Ilihán Short Film Festival', 'Political Science Society Multimedia Committee'];
-  const filterDefs = [['all', 'All'], ['branding', 'Branding'], ['campaign', 'Campaigns'], ['editorial', 'Editorial'], ['merch', 'Merchandise'], ['email', 'Email']];
+  const filterDefs = [['all', 'All'], ['branding', 'Branding'], ['campaign', 'Campaigns'], ['editorial', 'Editorial'], ['merch', 'Merchandise'], ['email', 'Email'], ['presentation', 'Presentation']];
   const tools = [
     ['Photoshop', '<svg viewBox="0 0.3 24 23.4" width="100%" height="100%" aria-hidden="true"><rect x="0.6" y="0.9" width="22.8" height="22.2" rx="4" fill="#31A8FF"/><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z" fill="#001E36"/></svg>'],
     ['Illustrator', '<svg viewBox="0 0.3 24 23.4" width="100%" height="100%" aria-hidden="true"><rect x="0.6" y="0.9" width="22.8" height="22.2" rx="4" fill="#FF9A00"/><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z" fill="#330000"/></svg>'],
@@ -396,7 +402,9 @@ img{max-width:100%}
     const rest = p.tall ? [] : p.gallery.slice(1);
     const meta = [['Category', p.cat], ['Designer', 'Luisa Fe Meneses'], ['Client', p.client]].concat(p.studio ? [['Studio', p.studio]] : []);
     // emails are very tall: show every email at full length, side by side
-    const heroHtml = p.tall
+    const heroHtml = p.figma
+      ? `<div style="width:100%;display:grid;gap:12px"><div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000"><iframe src="https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(p.figma)}" title="${p.title}" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="margin:0;font-size:13px;color:#8A7A80;text-align:center">Use the arrows in the deck to see the transitions.</p></div>`
+      : p.tall
       ? `<div style="width:100%;display:grid;grid-template-columns:${p.gallery.length === 1 ? 'minmax(0,600px)' : 'repeat(auto-fill,minmax(min(100%,240px),1fr))'};justify-content:center;gap:20px;align-items:start">
           ${p.gallery.map((src, i) => `<button class="stamp" data-lb="${i}" aria-label="View email ${i + 1} of ${p.gallery.length}" style="display:block;width:100%;border:0;padding:0;background:none;border-radius:10px;overflow:hidden"><img src="${src}" alt="${p.title} — email ${i + 1}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></button>`).join('')}
         </div>`
@@ -421,6 +429,7 @@ img{max-width:100%}
       </div>
       <div style="display:grid;gap:18px;justify-items:start">
         <p style="margin:0;font-size:17px;line-height:1.65;color:#B8AAA0">${p.summary}</p>
+        ${p.figma ? `<a href="${p.figma}" target="_blank" rel="noopener" class="btn-cream" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:15px">Open in Figma <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>` : ''}
         ${p.pdf ? `<a href="${p.pdf}" target="_blank" rel="noopener" download class="btn-cream" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:15px"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg> Download PDF</a>` : ''}
       </div>
     </div>
