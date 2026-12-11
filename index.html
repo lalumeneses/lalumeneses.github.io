@@ -101,8 +101,8 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 .pbox p{margin:0;font-size:17px;line-height:1.6;color:#B8AAA0;max-width:34em;text-wrap:balance}
 
 /* hero */
-.hstage{position:relative;height:760px;overflow:hidden}
-.hstage svg.marks{position:absolute;top:0;left:50%;width:1200px;height:760px;transform:translateX(-50%);pointer-events:none}
+.hstage{position:relative;height:800px;overflow:hidden}
+.hstage svg.marks{position:absolute;top:0;left:50%;width:1200px;height:800px;transform:translateX(-50%);pointer-events:none}
 .tints{position:absolute;left:calc(75% + 214px);transform:translateX(-50%);top:104px;z-index:3;display:grid;gap:4px;font:11px 'IBM Plex Mono',monospace;color:#6f6862}
 .tints div{display:flex;align-items:center;justify-content:flex-end;gap:8px}.tints i{width:26px;height:26px;background:#E58BAA}
 .flip{position:absolute;left:50%;top:104px;width:820px;height:500px;transform:translateX(-50%) scale(var(--z,1));transition:transform .3s;perspective:1800px;cursor:pointer;z-index:4;outline:none}
@@ -129,7 +129,7 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 .back .br a{display:block;color:#F5F0E8}.back .br a:hover{color:#E58BAA}
 .back .br span{display:block;font-size:13px;color:#8a827b;margin-bottom:4px}
 .back .stripe{position:absolute;left:0;right:0;bottom:0;height:92px;overflow:hidden;border-radius:0 0 22px 22px}
-.below{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;z-index:4}
+.below{position:absolute;left:0;right:0;top:680px;display:flex;justify-content:center;z-index:4}
 
 /* Illustrator-style toolbar */
 .aitool{height:40px;display:flex;align-items:center;gap:3px;background:#2b2b2b;border:1px solid #3a3a3a;border-radius:6px;padding:5px 8px;box-shadow:0 18px 40px rgba(0,0,0,.7)}
@@ -155,8 +155,8 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 .dbox{position:relative;padding:2px 16px 8px;border:1px solid rgba(245,240,232,.55);font-size:68px;font-weight:600;letter-spacing:-.05em;line-height:1;color:#F5F0E8}
 .dbox i{position:absolute;width:7px;height:7px;background:#000;border:1px solid #F5F0E8}
 .dcur{position:absolute;right:-22px;bottom:-22px;width:19px;height:19px}
-.orgs{padding:8px 24px 72px}
-.orgin{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-top:28px;border-top:1px solid rgba(245,240,232,.08)}
+.orgs{padding:8px 24px 152px}section.gridbg.orgs::before{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 120px),transparent)}
+.orgin{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-top:28px}
 .olab{font:12px 'IBM Plex Mono',monospace;color:#8A7A80}
 .olist{display:flex;flex-wrap:wrap;gap:10px 30px}.olist span{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#D8CCC2}
 
@@ -164,7 +164,7 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 .vs{position:relative;overflow:hidden}
 .vsbg{position:absolute;inset:0;background:url('assets/hero-beach.jpg') center bottom/cover}
 .vsbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 22%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.7) 86%,#000 100%)}
-.vsin{position:relative;max-width:1040px;margin:0 auto;padding:110px 24px 56px}
+.vsin{position:relative;max-width:1040px;margin:0 auto;padding:110px 24px 56px}.orgs + .vs .vsin{padding-top:40px}
 .vshead{display:grid;justify-items:center;text-align:center;gap:12px;margin-bottom:40px}
 .vshead h1,.vshead h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#F5F0E8;text-wrap:balance}
 .vshead p{margin:0;font-size:16px;line-height:1.6;color:#D8CCC2;max-width:34em;text-wrap:balance}
@@ -538,7 +538,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
     let s = `<rect x="${x0 - 18}" y="${y0 - 18}" width="${x1 - x0 + 36}" height="${y1 - y0 + 36}" rx="28" fill="none" stroke="#3a2a30" stroke-dasharray="6 6"/>`;
     [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, dx, dy]) => { s += `<path d="M${x} ${y - dy * 34}V${y - dy * 64}M${x - dx * 34} ${y}H${x - dx * 64}" stroke="#55555c" stroke-width="1.4"/>`; });
     s += t(x0 + 40, y0 - 24, 'BLEED 3MM', 'start', '#5a4a50');
-    s += `<path d="M0 652H170M1030 652H1200" stroke="#2c2c31" stroke-dasharray="10 6"/>` + t(20, 642, 'FOLD') + t(1180, 642, 'FOLD', 'end');
+    s += `<path d="M0 692H170M1030 692H1200" stroke="#2c2c31" stroke-dasharray="10 6"/>` + t(20, 682, 'FOLD') + t(1180, 682, 'FOLD', 'end');
     return s;
   }
 
@@ -546,7 +546,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
     const flipIc = `<span class="flipbtn" aria-hidden="true">${sv(G.flip, 'width="16" height="16" stroke-width="1.8"')}</span>`;
     return `
   <section class="gridbg hstage">
-    <svg class="marks" viewBox="0 0 1200 760" aria-hidden="true">${proofMarks()}</svg>
+    <svg class="marks" viewBox="0 0 1200 800" aria-hidden="true">${proofMarks()}</svg>
     ${corners('LM-01')}
     <div class="tints" aria-hidden="true">${[100, 80, 60, 40, 20].map(v => `<div><span>${v}%</span><i style="opacity:${v / 100}"></i></div>`).join('')}</div>
     <div class="flip" role="button" tabindex="0" aria-label="Flip the card"><div class="inner">
