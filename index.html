@@ -375,6 +375,16 @@ svg.marks text{animation:mFade .6s ease 1.2s both}
 @keyframes mCur{0%,100%{translate:0 0}40%{translate:14px 10px}70%{translate:-6px 4px}}
 @keyframes mTick{to{transform:translateX(-50%)}}
 @keyframes mPage{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* floating toolbar: drag it by the grip, like Illustrator */
+.aitool{translate:var(--tx,0px) var(--ty,0px)}
+.aitool .grip{display:none}
+@media (hover:hover) and (min-width:961px){
+  .aitool .grip{display:block;flex:none;width:8px;height:24px;margin:0 4px 0 -2px;cursor:grab;border-radius:2px;background-image:radial-gradient(circle,#8a8a8a 1px,transparent 1.4px);background-size:4px 4px;background-position:center;opacity:.8}
+  .aitool .grip:hover{opacity:1;background-color:rgba(255,255,255,.06)}
+  .aitool.moving{cursor:grabbing;box-shadow:0 26px 50px rgba(0,0,0,.75),0 0 0 1px #2a6cf6;user-select:none;-webkit-user-select:none}
+  .aitool.moving .grip{cursor:grabbing}
+}
 </style>
 </head>
 <body>
@@ -655,7 +665,7 @@ svg.marks text{animation:mFade .6s ease 1.2s both}
         ${flipIc}
       </div>
     </div></div>
-    <div class="below"><div class="aitool">
+    <div class="below"><div class="aitool"><span class="grip" title="Drag to move. Double-click to reset." aria-hidden="true"></span>
       <span class="tb on">${sv(G.arrow)}</span><span class="tb">${sv(G.hand)}</span><span class="sep"></span>
       <button type="button" class="tb" data-zoom="-1" aria-label="Zoom out">${sv(G.zout)}</button><button type="button" class="tb" data-zoom="1" aria-label="Zoom in">${sv(G.zin)}</button>
       <a class="field" href="#/contact"><i></i>Available for freelance projects<svg class="car" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg></a>
@@ -1114,6 +1124,38 @@ svg.marks text{animation:mFade .6s ease 1.2s both}
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   apply(false);
+})();
+</script>
+
+<script>
+// floating toolbar: drag by the grip or its empty edges; stays inside the hero; double-click grip to reset
+(() => {
+  let mv = null;
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || !matchMedia('(min-width:961px)').matches) return;
+    const t = e.target.closest && e.target.closest('.aitool'); if (!t) return;
+    if (!(e.target.classList.contains('grip') || e.target === t || e.target.classList.contains('sep'))) return;
+    e.preventDefault();
+    const stage = t.closest('.hstage').getBoundingClientRect(), r = t.getBoundingClientRect();
+    const tx = parseFloat(t.style.getPropertyValue('--tx')) || 0, ty = parseFloat(t.style.getPropertyValue('--ty')) || 0;
+    mv = { t, x0: e.clientX, y0: e.clientY, tx, ty,
+      minX: tx + stage.left + 8 - r.left, maxX: tx + stage.right - 8 - r.right,
+      minY: ty + stage.top + 8 - r.top, maxY: ty + stage.bottom - 8 - r.bottom };
+    t.classList.add('moving');
+  });
+  document.addEventListener('pointermove', e => {
+    if (!mv) return;
+    const x = Math.min(mv.maxX, Math.max(mv.minX, mv.tx + e.clientX - mv.x0));
+    const y = Math.min(mv.maxY, Math.max(mv.minY, mv.ty + e.clientY - mv.y0));
+    mv.t.style.setProperty('--tx', x + 'px'); mv.t.style.setProperty('--ty', y + 'px');
+  });
+  document.addEventListener('pointerup', () => { if (mv) { mv.t.classList.remove('moving'); mv = null; } });
+  document.addEventListener('dblclick', e => {
+    const g = e.target.closest && e.target.closest('.aitool .grip'); if (!g) return;
+    const t = g.parentElement; t.style.transition = 'translate .4s cubic-bezier(.2,.7,.2,1)';
+    t.style.setProperty('--tx', '0px'); t.style.setProperty('--ty', '0px');
+    setTimeout(() => { t.style.transition = ''; }, 450);
+  });
 })();
 </script>
 </body>
