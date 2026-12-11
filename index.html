@@ -80,7 +80,7 @@ img{max-width:100%}
 .lb-count{background:rgba(0,0,0,0.7);padding:4px 10px;border-radius:999px;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B8AAA0}
 
 /* ===== Print-proof / Illustrator theme (2026-12) ===== */
-.gridbg{background-color:#000;background-image:linear-gradient(#121214 1px,transparent 1px),linear-gradient(90deg,#121214 1px,transparent 1px);background-size:40px 40px;background-position:center top}
+.gridbg{position:relative;isolation:isolate;background-color:#000}.gridbg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#121214 1px,transparent 1px),linear-gradient(90deg,#121214 1px,transparent 1px);background-size:40px 40px;background-position:center top}.gridbg:not(:has(+ .gridbg))::before{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 200px),transparent);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 200px),transparent)}:not(.gridbg) + .gridbg::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 200px);mask-image:linear-gradient(180deg,transparent,#000 200px)}
 .lg{background:linear-gradient(180deg,rgba(245,240,232,.16),rgba(245,240,232,.06));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 40px rgba(0,0,0,.25)}
 .solid{background:rgba(12,12,12,.9);border:1px solid rgba(245,240,232,.08);box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .gpill{justify-self:center;display:inline-block;padding:7px 16px;border-radius:999px;font-size:13px;color:#F5F0E8;background:rgba(245,240,232,.14);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -163,7 +163,7 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 /* glass services on the beach wallpaper */
 .vs{position:relative;overflow:hidden}
 .vsbg{position:absolute;inset:0;background:url('assets/hero-beach.jpg') center bottom/cover}
-.vsbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 22%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.8) 100%)}
+.vsbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 22%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.7) 86%,#000 100%)}
 .vsin{position:relative;max-width:1040px;margin:0 auto;padding:110px 24px 56px}
 .vshead{display:grid;justify-items:center;text-align:center;gap:12px;margin-bottom:40px}
 .vshead h1,.vshead h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#F5F0E8;text-wrap:balance}
@@ -184,7 +184,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
 .vdots{display:flex;justify-content:center;gap:7px;margin-top:30px}.vdots i{width:6px;height:6px;border-radius:50%;background:rgba(245,240,232,.35)}.vdots i.on{background:#F5F0E8}
 
 /* Illustrator "Recent" file browser */
-.rc{background:#000;border-top:1px solid rgba(245,240,232,.06)}
+.rc{background:#000}
 .rcin{max-width:1040px;margin:0 auto;padding:72px 24px 64px}
 .rchead{display:flex;justify-content:space-between;align-items:center;gap:16px}.rchead h2{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#F5F0E8}
 .rcview{display:flex;gap:6px}.rcview button{width:36px;height:36px;display:grid;place-items:center;border-radius:6px;border:0;background:none;color:#B8AAA0;cursor:pointer}
@@ -224,7 +224,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
 .pill-btn{border-radius:4px !important;border:1px solid #3a3a3a !important}
 
 /* footer */
-.fgrid{position:relative;max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,40px) 16px;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.fgrid{position:relative;max-width:1200px;margin:0 auto;padding:clamp(72px,8vw,120px) clamp(16px,4vw,40px) 16px;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
 .fbig{grid-column:1/-1;padding:clamp(24px,3vw,40px);border-radius:30px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 .ftile{min-height:110px;padding:16px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;color:#F5F0E8}
 .ftile:hover{background:rgba(245,240,232,.2);color:#fff}
@@ -303,7 +303,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
 
 <!-- FOOTER -->
 <footer style="position:relative;overflow:hidden;background:#1a0508 url('assets/tiles-burgundy.png') center/420px repeat">
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.35) 45%,rgba(26,56,40,0.45) 100%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,#000 0,rgba(0,0,0,.92) 70px,rgba(0,0,0,.6) 190px,rgba(0,0,0,0.35) 55%,rgba(26,56,40,0.45) 100%)"></div>
   <div class="fgrid">
     <div class="fbig lg">
       <div style="display:grid;gap:8px">
@@ -691,7 +691,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
     </div>
   </section>
   ${stamps ? `
-  <section style="background:#000;border-top:1px solid rgba(245,240,232,.06)"><div style="max-width:1120px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,40px) clamp(40px,5vw,64px)">
+  <section style="background:#000"><div style="max-width:1120px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,40px) clamp(40px,5vw,64px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px">
       <h2 style="margin:0;font-size:clamp(22px,2.2vw,30px);letter-spacing:-0.025em;font-weight:700">More from this project</h2>
       <span style="font-size:13px;color:#8A7A80">Details and applications</span>
