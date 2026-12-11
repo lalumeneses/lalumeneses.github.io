@@ -158,7 +158,7 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 .orgs{padding:8px 24px 152px}section.gridbg.orgs::before{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 120px),transparent)}
 .orgin{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-top:28px}
 .olab{font:12px 'IBM Plex Mono',monospace;color:#8A7A80}
-.olist{display:flex;flex-wrap:wrap;gap:10px 30px}.olist span{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#D8CCC2}
+.otrack{flex:1 1 300px;min-width:0}.olist{display:flex;flex-wrap:wrap;gap:10px 30px}.olist span{font-size:16px;font-weight:600;letter-spacing:-.01em;color:#D8CCC2}
 
 /* glass services on the beach wallpaper */
 .vs{position:relative;overflow:hidden}
@@ -340,7 +340,7 @@ svg.marks text{animation:mFade .6s ease 1.2s both}
 .dk.drag{cursor:grabbing;z-index:9}
 .dk.drag .dl{background:#2a6cf6;color:#fff;border-radius:3px;padding:0 4px}
 /* organizations ticker */
-.orgin{overflow:hidden;flex-direction:column;align-items:flex-start;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.orgin{flex-direction:column;align-items:flex-start}.otrack{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .olist{flex-wrap:nowrap;width:max-content;animation:mTick 30s linear infinite}
 .olist span{white-space:nowrap}
 .orgin:hover .olist{animation-play-state:paused}
@@ -689,7 +689,7 @@ svg.marks text{animation:mFade .6s ease 1.2s both}
     ${items.map(([n, ic, x, y, f]) => `<div class="dk${f ? ' fold' : ''}" style="left:${x}%;top:${y}%"><span class="di">${ic}</span><span class="dl">${n}</span></div>`).join('')}
     <div class="dtitle"><h2 class="dbox" style="margin:0">Tools${hs.map(([x, y]) => `<i style="left:calc(${x}% - 3.5px);top:calc(${y}% - 3.5px)"></i>`).join('')}<svg class="dcur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l13 10.5-6.3.7 3.6 7.2-2.4 1.1-3.6-7.2L5 20z" fill="#000" stroke="#F5F0E8" stroke-width="1.3" stroke-linejoin="round"/></svg></h2></div>
   </div></section>
-  <section class="gridbg orgs"><div class="orgin"><span class="olab">Organizations I've designed for</span><div class="olist">${clients.map(c => `<span>${c}</span>`).join('')}</div></div></section>`;
+  <section class="gridbg orgs"><div class="orgin"><span class="olab">Organizations I've designed for</span><div class="otrack"><div class="olist">${clients.map(c => `<span>${c}</span>`).join('')}</div></div></div></section>`;
   }
 
   // one service card; full = services page (adds the Deliverables label)
