@@ -129,7 +129,7 @@ em.acc{font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:#E
 .back .br a{display:block;color:#F5F0E8}.back .br a:hover{color:#E58BAA}
 .back .br span{display:block;font-size:13px;color:#8a827b;margin-bottom:4px}
 .back .stripe{position:absolute;left:0;right:0;bottom:0;height:92px;overflow:hidden;border-radius:0 0 22px 22px}
-.below{position:absolute;left:0;right:0;top:680px;display:flex;justify-content:center;z-index:4}
+.below{position:absolute;left:0;right:0;top:660px;display:flex;justify-content:center;z-index:4}
 
 /* Illustrator-style toolbar */
 .aitool{height:40px;display:flex;align-items:center;gap:3px;background:#2b2b2b;border:1px solid #3a3a3a;border-radius:6px;padding:5px 8px;box-shadow:0 18px 40px rgba(0,0,0,.7)}
@@ -286,7 +286,21 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
   .phead{padding:84px 16px 64px}
   .cm{display:none}
 }
-@media(max-width:760px){.flip .tag{text-wrap:balance}.flip .tag br{display:none}}
+@media(max-width:760px){
+  .flip .tag{text-wrap:balance}
+  /* shorter card: less empty space around the photo */
+  .flip{height:500px}.banner{height:140px}.me{height:360px;bottom:-100px;right:4px}
+  /* tighter gaps between sections */
+  .hstage{padding:52px 16px 24px}
+  .deskin{padding:28px 8px 12px}
+  .orgs{padding:4px 16px 72px}
+  section.gridbg.orgs::before{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 64px),transparent)}
+  .vsin{padding:56px 16px 28px}.orgs + .vs .vsin{padding-top:16px}
+  .vdots{margin-top:20px}
+  .rcin{padding:36px 16px 40px}
+  .fgrid{padding-top:56px}
+  .phead{padding:64px 16px 40px}
+}
 </style>
 </head>
 <body>
@@ -538,7 +552,7 @@ a.vc:hover{color:#F5F0E8}a.vc:hover .vgo{background:#F5F0E8;color:#0f0507}
     let s = `<rect x="${x0 - 18}" y="${y0 - 18}" width="${x1 - x0 + 36}" height="${y1 - y0 + 36}" rx="28" fill="none" stroke="#3a2a30" stroke-dasharray="6 6"/>`;
     [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, dx, dy]) => { s += `<path d="M${x} ${y - dy * 34}V${y - dy * 64}M${x - dx * 34} ${y}H${x - dx * 64}" stroke="#55555c" stroke-width="1.4"/>`; });
     s += t(x0 + 40, y0 - 24, 'BLEED 3MM', 'start', '#5a4a50');
-    s += `<path d="M0 692H170M1030 692H1200" stroke="#2c2c31" stroke-dasharray="10 6"/>` + t(20, 682, 'FOLD') + t(1180, 682, 'FOLD', 'end');
+    s += `<path d="M0 672H170M1030 672H1200" stroke="#2c2c31" stroke-dasharray="10 6"/>` + t(20, 662, 'FOLD') + t(1180, 662, 'FOLD', 'end');
     return s;
   }
 
